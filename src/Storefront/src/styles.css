@@ -1,0 +1,649 @@
+:root {
+  --counter: #e6ebef; /* page background */
+  --paper: #ffffff;
+  --ink: #17202a;
+  --soft-ink: #55626f;
+  --line: #cbd4dc;
+  --accent: #2742d9;
+  --accent-dark: #1b2fa6;
+  --good: #17693f;
+  --warn: #855200;
+  --bad: #ad2419;
+
+  font-family: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--counter);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+h1 {
+  font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.3rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+main {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+.muted {
+  color: var(--soft-ink);
+}
+
+.skip-link {
+  position: absolute;
+  left: -100vw;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 1;
+  padding: 0.5rem 1rem;
+  background: var(--paper);
+}
+
+/* Header */
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding: 0.6rem max(1.25rem, calc((100% - 65.5rem) / 2));
+  color: #fff;
+  background: var(--ink);
+}
+
+.header :focus-visible {
+  outline-color: #fff;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand svg {
+  width: 1.6rem;
+  fill: #8ea0ff;
+}
+
+.brand circle {
+  fill: var(--ink);
+}
+
+.header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+
+.header nav a,
+.header nav button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  border-block: 3px solid transparent;
+  color: #d3dbe3;
+  text-decoration: none;
+}
+
+.header nav a:hover,
+.header nav button:hover,
+.header nav a.active {
+  color: #fff;
+}
+
+.header nav a.active {
+  border-bottom-color: #8ea0ff;
+}
+
+.badge {
+  min-width: 1.4rem;
+  margin-left: 0.4rem;
+  padding: 0 0.4rem;
+  border-radius: 1rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--ink);
+  background: #fff;
+}
+
+/* Buttons and forms */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 0;
+  border-radius: 0.4rem;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  background: var(--accent);
+}
+
+.button:hover:not(:disabled) {
+  background: var(--accent-dark);
+}
+
+.button:disabled {
+  color: var(--soft-ink);
+  background: #d6dde3;
+}
+
+.wide {
+  width: 100%;
+}
+
+.link {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  color: var(--accent);
+  background: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+input:not([type='radio']) {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 1px solid #7c8a97;
+  border-radius: 0.4rem;
+  background: var(--paper);
+}
+
+label {
+  display: grid;
+  gap: 0.3rem;
+  font-weight: 600;
+}
+
+label .muted {
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0;
+  font-weight: 600;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  font-weight: 400;
+}
+
+.choice input {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.panel {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+  padding: 1.5rem;
+  border-radius: 0.6rem;
+  background: var(--paper);
+}
+
+.login {
+  max-width: 26rem;
+  margin: 1rem auto;
+}
+
+.error {
+  margin-block: 0.5rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.4rem;
+  color: var(--bad);
+  background: #fbe9e7;
+}
+
+.error-text {
+  color: var(--bad);
+}
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.page-head input {
+  max-width: 20rem;
+}
+
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  padding-block: 2rem;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.pager button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid #7c8a97;
+  border-radius: 0.4rem;
+  background: var(--paper);
+}
+
+.pager button:disabled {
+  color: var(--soft-ink);
+  border-color: var(--line);
+}
+
+/* Products look like shop price tags: a cut corner with a hole for the string */
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18.5rem), 1fr));
+  gap: 1.25rem;
+}
+
+.tag {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.4rem;
+  border-radius: 0.6rem;
+  background: var(--paper);
+  clip-path: polygon(0 0, calc(100% - 3rem) 0, 100% 3rem, 100% 100%, 0 100%);
+}
+
+.tag::after {
+  content: '';
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--counter);
+}
+
+.tag h2 {
+  padding-right: 2.5rem;
+  overflow-wrap: anywhere;
+}
+
+.price {
+  margin-top: auto;
+  padding-block: 1.6rem 1rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.tag-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+}
+
+.stock {
+  color: var(--good);
+}
+
+.stock.low {
+  color: var(--warn);
+}
+
+.stock.out {
+  color: var(--soft-ink);
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  border: 1px solid #7c8a97;
+  border-radius: 0.4rem;
+  background: var(--paper);
+}
+
+.quantity button {
+  width: 2.75rem;
+  height: 2.65rem;
+  border: 0;
+  font-size: 1.25rem;
+  background: none;
+}
+
+.quantity button:disabled {
+  color: #a3afba;
+}
+
+.quantity output {
+  min-width: 1.75rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Cart and stock lists */
+
+.cart {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.lines,
+.orders {
+  border-radius: 0.6rem;
+  background: var(--paper);
+}
+
+.lines li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  padding: 1rem 1.25rem;
+}
+
+.lines li + li,
+.orders li + li {
+  border-top: 1px solid var(--line);
+}
+
+.lines li > div:first-child {
+  display: grid;
+  flex: 1 1 12rem;
+  overflow-wrap: anywhere;
+}
+
+.lines .amount {
+  min-width: 6.5rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+.adjust {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.adjust input {
+  width: 8rem;
+}
+
+.total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.total strong {
+  font-size: 1.4rem;
+}
+
+/* Orders */
+
+.orders a {
+  display: grid;
+  grid-template-columns: 1fr auto 8rem;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  padding: 1rem 1.25rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.orders a:hover strong {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.orders a > span:first-child {
+  display: grid;
+}
+
+.orders .amount {
+  font-weight: 600;
+  text-align: right;
+}
+
+.status {
+  padding: 0.15rem 0.7rem;
+  border-radius: 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--warn);
+  background: #fdf0d8;
+}
+
+.status.confirmed {
+  color: var(--good);
+  background: #def3e7;
+}
+
+.status.cancelled {
+  color: var(--bad);
+  background: #fbe9e7;
+}
+
+/* One order is printed like a till receipt with a torn edge */
+
+.receipt {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 27rem;
+  margin: 0 auto;
+  padding: 2rem 1.75rem 2.75rem;
+  background: var(--paper);
+  --tooth: 0.7rem;
+  mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--tooth) calc(var(--tooth) / 2) repeat-x,
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth) / 2) no-repeat;
+}
+
+.receipt-lines {
+  display: grid;
+  gap: 0.5rem;
+  padding-block: 1.25rem;
+  border-block: 2px dashed var(--line);
+}
+
+.receipt-lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.progress {
+  display: grid;
+}
+
+.progress li {
+  position: relative;
+  display: grid;
+  min-height: 2.9rem;
+  padding-left: 2.1rem;
+  font-weight: 600;
+}
+
+.progress li:last-child {
+  min-height: 0;
+}
+
+.progress li .muted {
+  font-weight: 400;
+}
+
+.progress li::before {
+  content: '';
+  position: absolute;
+  top: 0.3rem;
+  left: 0;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.progress li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 1.5rem;
+  bottom: -0.1rem;
+  left: calc(0.5rem - 1px);
+  width: 2px;
+  background: var(--line);
+}
+
+.progress .done::before {
+  border-color: var(--good);
+  background: var(--good);
+}
+
+.progress .failed {
+  color: var(--bad);
+}
+
+.progress .failed::before {
+  border-color: var(--bad);
+  background: var(--bad);
+}
+
+.progress .active::before {
+  border-color: var(--accent);
+  animation: working 1s ease-in-out infinite alternate;
+}
+
+.progress .waiting {
+  font-weight: 400;
+  color: var(--soft-ink);
+}
+
+@keyframes working {
+  to {
+    background: var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress .active::before {
+    animation: none;
+  }
+}
+
+@media (max-width: 52rem) {
+  .cart {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 34rem) {
+  main {
+    padding-top: 1.5rem;
+  }
+
+  .page-head input {
+    max-width: none;
+  }
+
+  .orders a {
+    grid-template-columns: 1fr auto;
+  }
+
+  .orders .status {
+    justify-self: start;
+    grid-row: 2;
+  }
+
+  .orders .amount {
+    grid-row: 1;
+    grid-column: 2;
+  }
+}

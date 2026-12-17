@@ -1,0 +1,121 @@
+# Start everything:  docker compose up --build
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer # free edition for development, not for production
+      MSSQL_SA_PASSWORD: ${SQL_PASSWORD:?Copy .env.example to .env first}
+      MSSQL_MEMORY_LIMIT_MB: "2048"
+    ports:
+      - "127.0.0.1:14330:1433" # reachable only from this computer
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", '/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -Q "SELECT 1" -b']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  rabbitmq:
+    image: rabbitmq:4-management # includes a web page: http://localhost:15672
+    hostname: rabbitmq # the data folder is named after the host, so keep it fixed
+    environment:
+      RABBITMQ_DEFAULT_USER: store
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?Add RABBITMQ_PASSWORD to .env, see .env.example}
+    ports:
+      - "127.0.0.1:15672:15672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+
+  # Shows the path of each request through the services: http://localhost:16686
+  jaeger:
+    image: jaegertracing/jaeger:2.23.0
+    ports:
+      - "127.0.0.1:16686:16686"
+
+  # The services do not wait for RabbitMQ on purpose: they must also work when
+  # it is down, and they connect as soon as it is back.
+
+  # One SQL Server, but a separate database per service:
+  # Orders never reads Catalog's tables, it must ask Catalog's API.
+  catalog:
+    build:
+      context: .
+      dockerfile: src/Catalog.Api/Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      OTEL_EXPORTER_OTLP_ENDPOINT: "http://jaeger:4317"
+      ConnectionStrings__Database: "Server=sqlserver;Database=Catalog;User Id=sa;Password=${SQL_PASSWORD};TrustServerCertificate=True"
+      ConnectionStrings__RabbitMq: "amqp://store:${RABBITMQ_PASSWORD}@rabbitmq:5672"
+      Services__Identity: "http://identity:8080"
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+
+  orders:
+    build:
+      context: .
+      dockerfile: src/Orders.Api/Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      OTEL_EXPORTER_OTLP_ENDPOINT: "http://jaeger:4317"
+      ConnectionStrings__Database: "Server=sqlserver;Database=Orders;User Id=sa;Password=${SQL_PASSWORD};TrustServerCertificate=True"
+      ConnectionStrings__RabbitMq: "amqp://store:${RABBITMQ_PASSWORD}@rabbitmq:5672"
+      Services__Identity: "http://identity:8080"
+      Services__Catalog: "http://catalog:8080"
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+
+  payments:
+    build:
+      context: .
+      dockerfile: src/Payments.Api/Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      OTEL_EXPORTER_OTLP_ENDPOINT: "http://jaeger:4317"
+      ConnectionStrings__Database: "Server=sqlserver;Database=Payments;User Id=sa;Password=${SQL_PASSWORD};TrustServerCertificate=True"
+      ConnectionStrings__RabbitMq: "amqp://store:${RABBITMQ_PASSWORD}@rabbitmq:5672"
+      Services__Identity: "http://identity:8080"
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+
+  identity:
+    build:
+      context: .
+      dockerfile: src/Identity.Api/Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      OTEL_EXPORTER_OTLP_ENDPOINT: "http://jaeger:4317"
+      ConnectionStrings__Database: "Server=sqlserver;Database=Identity;User Id=sa;Password=${SQL_PASSWORD};TrustServerCertificate=True"
+      Jwt__KeyPath: /keys/signing-key.pem
+      Admin__Email: admin@store.test
+      Admin__Password: ${ADMIN_PASSWORD:?Add ADMIN_PASSWORD to .env, see .env.example}
+    volumes:
+      - identity-keys:/keys
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+
+  storefront:
+    build:
+      context: src/Storefront
+
+  # The only door. The services above have no "ports", so they cannot be reached from outside.
+  gateway:
+    build:
+      context: .
+      dockerfile: src/Gateway/Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      OTEL_EXPORTER_OTLP_ENDPOINT: "http://jaeger:4317"
+    ports:
+      - "127.0.0.1:5100:8080"
+
+volumes:
+  identity-keys:
+  sqlserver-data:
+  rabbitmq-data:

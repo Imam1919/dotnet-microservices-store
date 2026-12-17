@@ -1,0 +1,54 @@
+# Runs on every push and pull request. A red cross on GitHub means something broke.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read # the jobs only need to read the code
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true # a newer push replaces the older run
+
+jobs:
+  services:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet build
+      # Docker is already installed here, so this includes the tests with
+      # a real SQL Server and RabbitMQ.
+      - run: dotnet test --no-build
+
+  storefront:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: src/Storefront
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: src/Storefront/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      # Compose wants the passwords to exist, but building does not use them.
+      - run: cp .env.example .env
+      - run: docker compose build

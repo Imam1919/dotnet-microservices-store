@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Catalog.Api/Catalog.Api.csproj" />
+    <Project Path="src/Gateway/Gateway.csproj" />
+    <Project Path="src/Identity.Api/Identity.Api.csproj" />
+    <Project Path="src/Orders.Api/Orders.Api.csproj" />
+    <Project Path="src/Payments.Api/Payments.Api.csproj" />
+    <Project Path="src/Store.Messaging/Store.Messaging.csproj" />
+    <Project Path="src/Store.Web/Store.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Catalog.Tests/Catalog.Tests.csproj" />
+    <Project Path="tests/Identity.Tests/Identity.Tests.csproj" />
+    <Project Path="tests/Integration.Tests/Integration.Tests.csproj" />
+    <Project Path="tests/Orders.Tests/Orders.Tests.csproj" />
+    <Project Path="tests/Payments.Tests/Payments.Tests.csproj" />
+    <Project Path="tests/Store.Testing/Store.Testing.csproj" />
+  </Folder>
+</Solution>

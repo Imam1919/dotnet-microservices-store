@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.16" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="Testcontainers.MsSql" Version="4.17.0" />
+    <PackageReference Include="Testcontainers.RabbitMq" Version="4.17.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <!-- Every API has a class called Program. The aliases keep them apart. -->
+    <ProjectReference Include="../../src/Catalog.Api/Catalog.Api.csproj" Aliases="CatalogApi" />
+    <ProjectReference Include="../../src/Orders.Api/Orders.Api.csproj" Aliases="OrdersApi" />
+    <ProjectReference Include="../../src/Payments.Api/Payments.Api.csproj" Aliases="PaymentsApi" />
+    <ProjectReference Include="../../src/Identity.Api/Identity.Api.csproj" Aliases="IdentityApi" />
+    <ProjectReference Include="../Store.Testing/Store.Testing.csproj" />
+  </ItemGroup>
+
+</Project>
