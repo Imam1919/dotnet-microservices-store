@@ -5,6 +5,26 @@ An online store built as small services with .NET 10, SQL Server, RabbitMQ, Reac
 A small shop would not need microservices: one application would be simpler and cheaper to run.
 I chose them here to learn and show the patterns that larger systems depend on.
 
+## Screenshots
+
+The shop:
+
+![Product list](docs/screenshots/products.png)
+
+| Order being processed | Order confirmed |
+|---|---|
+| ![Order in progress](docs/screenshots/order-in-progress.png) | ![Order confirmed](docs/screenshots/order-confirmed.png) |
+
+All services running in Docker:
+
+![Containers in Docker Desktop](docs/screenshots/docker.jpg)
+
+One order followed through every service, in Jaeger:
+
+![Trace of one order](docs/screenshots/trace.png)
+
+More pictures and the results of a test run are in [docs/RESULTS.md](docs/RESULTS.md).
+
 ## Services
 
 | Service | Job |
@@ -55,6 +75,8 @@ You need [Docker Desktop](https://www.docker.com/products/docker-desktop/).
 2. Run `docker compose up --build`.
 
 The databases and sample products are created on the first start.
+Your data is kept in Docker volumes, so it is still there after `docker compose down`.
+`docker compose down -v` deletes it.
 
 ## Change the storefront
 
